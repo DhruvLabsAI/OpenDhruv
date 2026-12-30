@@ -1,0 +1,22 @@
+# Risk-level policy for the tool layer (dhruv/tools, dhruv/security).
+# Not yet enforced by any code in v0.1 — this file documents the levels the
+# security/policies module will read starting in Phase 5.
+
+levels:
+  0:
+    name: read_only
+    approval_required: false
+    examples: [search_memory, search_local_files, read_file, web_search]
+  1:
+    name: reversible_local
+    approval_required: false   # configurable per tool
+    examples: [set_reminder, write_file, open_application]
+  2:
+    name: external_or_consequential
+    approval_required: true
+    examples: [send_email, submit_form, schedule_meeting, delete_file]
+  3:
+    name: highly_sensitive
+    approval_required: true
+    require_reauth: true
+    examples: [financial_transaction, credential_change]

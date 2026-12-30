@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sign in</title>
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/login.js"></script>
+</head>
+<body class="login">
+<form id="login" class="panel">
+  <p class="wordmark" id="name">&nbsp;</p>
+  <label for="token">Access token</label>
+  <input id="token" type="password" autocomplete="current-password" required autofocus>
+  <button class="button wide">Sign in</button>
+  <p id="error" class="error" role="alert"></p>
+</form>
+</body>
+</html>

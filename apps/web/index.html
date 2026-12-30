@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Dhruv</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></symbol>
+  <symbol id="i-weather" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .7 3.2 2.5 3.5 5.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.300 2.300c-.7.300-1 .8-1 1.600M12 16.500v.1"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 19v-6M12 19V5M19 19v-9"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-orb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-smiley" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5v.5M15 9.5v.5M8.5 14c1.8 2.4 5.2 2.4 7 0"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="12" rx="3.5"/><path d="M12 7.5V4M9 12v1.5M15 12v1.5M9.5 16.5h5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M5 11 4.5 4l5 3.2a9 9 0 0 1 5 0l5-3.2L19 11c1.5 5-2 8.5-7 8.5S3.5 16 5 11zM9 12v1M15 12v1M10.5 16c.5.6 1 .6 1.5 0 .5.6 1 .6 1.5 0"/></symbol>
+  <symbol id="i-owl" viewBox="0 0 24 24"><path d="M5 4c2 1.5 4.5 2 7 2s5-.5 7-2c1 9 0 16-7 16S4 13 5 4zM12 13.5l-1 1.5h2z"/><circle cx="8.7" cy="11" r="2.3"/><circle cx="15.3" cy="11" r="2.3"/></symbol>
+  <symbol id="i-astronaut" viewBox="0 0 24 24"><circle cx="12" cy="11.5" r="8.5"/><rect x="6" y="7.5" width="12" height="8.5" rx="4"/><path d="M8.5 11c.2-.8.8-1.3 1.5-1.3M8 21h8"/></symbol>
+  <symbol id="i-eyes" viewBox="0 0 24 24"><rect x="4" y="6.5" width="6" height="11" rx="2.5"/><rect x="14" y="6.5" width="6" height="11" rx="2.5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <span class="brand" data-name>Dhruv</span>
+  <span id="connection" class="connection" role="status">Connecting</span>
+  <time id="clock" class="clock"></time>
+  <span id="date" class="date"></span>
+  <span id="weather" class="weather" hidden></span>
+</header>
+
+<main class="layout">
+  <aside class="panel side" aria-label="Status">
+    <section class="top">
+      <h1 id="greeting" class="greeting">Hello</h1>
+      <p class="muted">What can I do for you?</p>
+      <label id="who" class="who" hidden><span>Who's here</span><select id="who-is-it"></select></label>
+      <button id="briefing" class="button wide">Give me my briefing</button>
+    </section>
+    <section>
+      <h2>System</h2>
+      <dl class="meters">
+        <div><dt>CPU</dt><dd><meter id="cpu" max="100"></meter><span id="cpu-text">-</span></dd></div>
+        <div><dt>Memory</dt><dd><meter id="memory" max="100"></meter><span id="memory-text">-</span></dd></div>
+        <div><dt>Disk</dt><dd><meter id="disk" max="100"></meter><span id="disk-text">-</span></dd></div>
+      </dl>
+      <dl class="facts">
+        <div id="temperature-row" hidden><dt>Temperature</dt><dd id="temperature"></dd></div>
+        <div id="battery-row" hidden><dt>Battery</dt><dd id="battery"></dd></div>
+        <div><dt>Uptime</dt><dd id="uptime">-</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>Assistant</h2>
+      <dl class="facts">
+        <div><dt>Engine</dt><dd id="engine">-</dd></div>
+        <div><dt>Model</dt><dd id="model">-</dd></div>
+        <div><dt>Voice</dt><dd id="voice-status">-</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2 id="face-title">Face</h2>
+      <div class="faces" role="group" aria-labelledby="face-title">
+        <button type="button" data-face="orb"><svg><use href="#i-orb"/></svg>Orb</button>
+        <button type="button" data-face="smiley"><svg><use href="#i-smiley"/></svg>Smiley</button>
+        <button type="button" data-face="robot"><svg><use href="#i-robot"/></svg>Robot</button>
+        <button type="button" data-face="pulse"><svg><use href="#i-pulse"/></svg>Pulse</button>
+        <button type="button" data-face="cat"><svg><use href="#i-cat"/></svg>Cat</button>
+        <button type="button" data-face="owl"><svg><use href="#i-owl"/></svg>Owl</button>
+        <button type="button" data-face="astronaut"><svg><use href="#i-astronaut"/></svg>Space</button>
+        <button type="button" data-face="eyes"><svg><use href="#i-eyes"/></svg>Eyes</button>
+      </div>
+      <label id="swag"><span>Swag</span><select class="swags" data-setting="swag"></select></label>
+    </section>
+    <section class="switches">
+      <label class="switch"><input type="checkbox" id="wake" role="switch"><span>Listen for &ldquo;Hey <span data-name>Dhruv</span>&rdquo;</span></label>
+      <label class="switch"><input type="checkbox" id="speak" role="switch"><span>Speak replies</span></label>
+    </section>
+    <button id="open-menu" class="settings-link" popovertarget="menu" aria-expanded="false"><svg><use href="#i-menu"/></svg>Menu</button>
+  </aside>
+
+  <section class="stage" aria-label="Talk">
+    <canvas id="face" class="face" aria-hidden="true"></canvas>
+    <p class="wordmark" aria-hidden="true" data-name>Dhruv</p>
+    <p id="state" class="state" role="status">Starting up</p>
+    <p id="heard" class="heard" aria-hidden="true"></p>
+    <form id="composer" class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <textarea id="message" rows="1" maxlength="20000" placeholder="Ask anything" autofocus></textarea>
+      <button type="button" id="mic" class="icon" aria-label="Talk"><svg><use href="#i-mic"/></svg></button>
+      <button type="submit" id="send" class="icon primary" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+    </form>
+  </section>
+
+  <aside class="panel talk" aria-label="Conversation and agenda">
+    <section class="conversation">
+      <div class="heading">
+        <h2>Conversation</h2>
+        <div class="tools">
+          <button id="new-chat" class="icon" aria-label="New chat" title="New chat"><svg><use href="#i-plus"/></svg></button>
+          <button id="open-chats" class="icon" aria-label="Past chats" title="Past chats"><svg><use href="#i-history"/></svg></button>
+          <button id="export" class="icon" aria-label="Export chat" title="Export chat"><svg><use href="#i-export"/></svg></button>
+        </div>
+      </div>
+      <div id="messages" class="messages" role="log" aria-live="polite" tabindex="0"></div>
+    </section>
+    <section>
+      <h2>Today</h2>
+      <ul id="events" class="agenda"></ul>
+    </section>
+    <section>
+      <div class="heading">
+        <h2>Reminders</h2>
+        <button id="add-reminder" class="icon" aria-label="Add reminder" title="Add reminder" aria-expanded="false"><svg><use href="#i-plus"/></svg></button>
+      </div>
+      <form id="reminder-form" class="reminder-form" hidden>
+        <label class="visually-hidden" for="reminder-text">Remind me to</label>
+        <input id="reminder-text" maxlength="300" required placeholder="Remind me to...">
+        <label class="visually-hidden" for="reminder-due">When</label>
+        <input id="reminder-due" type="datetime-local" required>
+        <button class="button">Add</button>
+      </form>
+      <ul id="reminders" class="agenda"></ul>
+    </section>
+  </aside>
+</main>
+
+<dialog id="chats" class="drawer" aria-labelledby="chats-title">
+  <div class="heading">
+    <h2 id="chats-title">Past chats</h2>
+    <button id="close-chats" class="icon" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <label class="visually-hidden" for="chat-search">Search chats</label>
+  <input id="chat-search" type="search" placeholder="Search everything you've discussed">
+  <ul id="chat-list" class="chat-list"></ul>
+</dialog>
+
+<nav id="menu" class="menu" popover aria-label="Menu">
+  <a href="#settings/voice"><svg><use href="#i-settings"/></svg>Settings</a>
+  <a href="#help"><svg><use href="#i-help"/></svg>Help</a>
+  <a href="#stats"><svg><use href="#i-stats"/></svg>Stats</a>
+</nav>
+
+<dialog id="settings" class="settings" data-page="settings" aria-labelledby="settings-title">
+  <header class="heading">
+    <h2 id="settings-title">Settings</h2>
+    <button class="icon close-page" aria-label="Close settings"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div class="settings-layout">
+    <nav aria-label="Settings sections">
+      <a href="#" class="home"><svg><use href="#i-back"/></svg>Home</a>
+      <a href="#settings/voice"><svg><use href="#i-mic"/></svg>Assistant and voice</a>
+      <a href="#settings/profiles"><svg><use href="#i-smiley"/></svg>Profiles</a>
+      <a href="#settings/people"><svg><use href="#i-people"/></svg>Voice ID</a>
+      <a href="#settings/face"><svg><use href="#i-smiley"/></svg>Face</a>
+      <a href="#settings/model"><svg><use href="#i-chip"/></svg>AI model</a>
+      <a href="#settings/weather"><svg><use href="#i-weather"/></svg>Weather</a>
+      <a href="#settings/connections"><svg><use href="#i-link"/></svg>Connections</a>
+      <a href="#settings/access"><svg><use href="#i-lock"/></svg>Access and data</a>
+    </nav>
+    <div class="settings-panels">
+      <section class="panel" data-section="voice">
+        <h3>Assistant and voice</h3>
+        <label class="field"><span>Assistant</span><select data-setting="assistant"><option value="dhruv">Dhruv, Hindi</option><option value="jarvis">Jarvis, English</option></select></label>
+        <p class="hint">Dhruv answers in Hindi and also understands English. Jarvis speaks English. Each keeps its own voice and answers to its own name.</p>
+        <label class="field"><span>Speaker voice</span><select class="voices"></select></label>
+        <label class="field"><span>Speed <output id="speed-text"></output></span><input type="range" min="0.7" max="1.4" step="0.1" data-setting="tts_speed"></label>
+        <button type="button" id="sample" class="button">Play a sample</button>
+        <label class="field"><span>Voice quality</span><select data-setting="tts_quality"><option value="small">Fast</option><option value="full">Best, takes about twice as long</option></select></label>
+        <label class="field"><span>Speech recognition</span><select data-setting="stt_model"><option value="tiny.en">Fastest</option><option value="base.en">Balanced</option><option value="small.en">Most accurate, slowest</option></select></label>
+        <p class="hint">Changing quality or recognition may download a model first. Until it has loaded, you can only type.</p>
+        <h4>Google voices</h4>
+        <form class="field" data-secret="gemini_api_key">
+          <label for="gemini_api_key">Gemini API key</label>
+          <div class="row"><input id="gemini_api_key" type="password" autocomplete="new-password" spellcheck="false" required placeholder="Paste a new one"><button class="button">Save</button><button type="button" class="button quiet remove">Remove</button></div>
+          <p class="hint"></p>
+        </form>
+        <p class="hint">Only needed for the Google voices. With one of those, the text of each reply goes to Google, which charges for it. If Google can't be reached, an offline voice takes over.</p>
+        <h4>On this device</h4>
+        <label class="switch"><input type="checkbox" role="switch" data-mirror="wake"><span>Listen for &ldquo;Hey <span data-name>Dhruv</span>&rdquo;</span></label>
+        <label class="switch"><input type="checkbox" role="switch" data-mirror="speak"><span>Speak replies</span></label>
+        <label class="field"><span>Volume <output id="volume-text"></output></span><input type="range" id="volume" min="0" max="100" step="5"></label>
+        <h4>Instant commands</h4>
+        <label class="switch"><input type="checkbox" role="switch" data-setting="instant_commands"><span>Answer simple commands without the AI</span></label>
+        <p class="hint">The time and date, timers and my volume. They are answered at once, cost nothing and are not kept in past chats. Try &ldquo;Set a timer for 5 minutes&rdquo;, &ldquo;How much time is left on the timer?&rdquo;, &ldquo;Cancel the timer&rdquo;, &ldquo;Speak louder&rdquo;, &ldquo;Volume 40&rdquo; or &ldquo;कितने बजे हैं?&rdquo;</p>
+      </section>
+      <section class="panel" data-section="profiles">
+        <h3>Profiles</h3>
+        <p>Everyone can have their own language, voice, face, briefing, chats and reminders.</p>
+        <ul id="profiles" class="people"></ul>
+        <button type="button" id="profile-add" class="button">Add someone</button>
+        <form id="profile-form" class="profile" hidden>
+          <h4 id="profile-title"></h4>
+          <label class="field"><span>Name</span><input name="name" required maxlength="40" autocomplete="off"></label>
+          <label class="field"><span>Assistant</span><select name="assistant"><option value="">Not chosen yet, as in Settings</option><option value="jarvis">Jarvis, English</option><option value="dhruv">Dhruv, Hindi</option></select></label>
+          <label class="field"><span>Speaker voice</span><select name="voice"></select></label>
+          <label class="field"><span>Face</span><select name="face"><option value="">As in Settings</option><option value="smiley">Smiley</option><option value="orb">Orb</option><option value="robot">Robot</option><option value="pulse">Pulse</option><option value="cat">Cat</option><option value="owl">Owl</option><option value="astronaut">Astronaut</option><option value="eyes">Eyes</option></select></label>
+          <label class="field"><span>Swag, for the smiley only</span><select name="swag"><option value="">As in Settings</option></select></label>
+          <label class="field"><span>How should I be with you?</span><textarea name="personality" rows="2" maxlength="600" placeholder="Short answers, a bit of humour"></textarea></label>
+          <label class="field"><span>What should your briefing cover?</span><textarea name="briefing" rows="2" maxlength="600" placeholder="My tasks first, then habits"></textarea></label>
+          <label class="field"><span>Name in the activity tracker, if different</span><input name="tracker_name" maxlength="40" autocomplete="off"></label>
+          <label class="switch"><input type="checkbox" role="switch" name="google"><span>May see the connected Google calendar and email</span></label>
+          <div class="row"><button class="button">Save</button><button type="button" id="profile-cancel" class="button quiet">Cancel</button><button type="button" id="profile-remove" class="button quiet">Remove</button></div>
+        </form>
+        <p class="hint">With Voice ID, I know who is talking. Otherwise choose under &ldquo;Who's here&rdquo; on the home page. If I don't know, I only use what is shared. Earlier chats, reminders and tracker entries stay shared, and so do timers. This keeps things apart, but anyone who can open this page can choose any name.</p>
+      </section>
+      <section class="panel" data-section="people">
+        <h3>Voice ID</h3>
+        <p>Answer only voices I know, so that the television or a visitor can't set me off.</p>
+        <label class="switch"><input type="checkbox" role="switch" id="voice-id" data-setting="voice_id"><span>Only answer voices I know</span></label>
+        <label class="switch"><input type="checkbox" role="switch" id="voice-guests" data-setting="voice_guests"><span>Guest mode: answer everyone for now</span></label>
+        <p class="hint">Typing and the microphone button always work, for everyone. This keeps out unwanted voices, but it isn't a lock: a recording or a very similar voice can get through.</p>
+        <h4>Voices I know</h4>
+        <ul id="people" class="people"></ul>
+        <form id="learn-form" class="field">
+          <label for="learn-name">Add a voice, or learn one again</label>
+          <div class="row"><input id="learn-name" required maxlength="40" autocomplete="off" placeholder="Name"><button class="button">Start</button></div>
+        </form>
+        <div id="learn-steps" class="learn" hidden>
+          <p id="learn-count" class="hint"></p>
+          <p id="learn-sentence" class="sentence"></p>
+          <div class="row"><button type="button" id="learn-record" class="button">Record</button><button type="button" id="learn-cancel" class="button quiet">Cancel</button></div>
+        </div>
+        <p id="learn-note" role="status"></p>
+        <p class="hint">Voices are learnt and compared on this computer. No recording is kept, only numbers that describe the voice. The first time, a 27 MB model is downloaded from huggingface.co: <a href="https://github.com/wenet-e2e/wespeaker" target="_blank" rel="noopener noreferrer">WeSpeaker</a>, licensed CC BY 4.0.</p>
+      </section>
+      <section class="panel" data-section="face">
+        <h3>Face</h3>
+        <canvas id="face-preview" class="face-preview" aria-hidden="true"></canvas>
+        <div class="faces" role="group" aria-label="Face">
+          <button type="button" data-face="orb"><svg><use href="#i-orb"/></svg>Orb</button>
+          <button type="button" data-face="smiley"><svg><use href="#i-smiley"/></svg>Smiley</button>
+          <button type="button" data-face="robot"><svg><use href="#i-robot"/></svg>Robot</button>
+          <button type="button" data-face="pulse"><svg><use href="#i-pulse"/></svg>Pulse</button>
+          <button type="button" data-face="cat"><svg><use href="#i-cat"/></svg>Cat</button>
+          <button type="button" data-face="owl"><svg><use href="#i-owl"/></svg>Owl</button>
+          <button type="button" data-face="astronaut"><svg><use href="#i-astronaut"/></svg>Space</button>
+          <button type="button" data-face="eyes"><svg><use href="#i-eyes"/></svg>Eyes</button>
+        </div>
+        <label class="field"><span>Swag, for the smiley only</span><select class="swags" data-setting="swag"></select></label>
+      </section>
+      <section class="panel" data-section="model">
+        <h3>AI model</h3>
+        <label class="field"><span>Engine</span><select data-setting="model_provider"><option value="auto">Automatic</option><option value="openjarvis">OpenJarvis with Claude: web search, documents, reminders</option><option value="anthropic">Claude only, no tools</option><option value="openai">OpenAI, no tools</option><option value="ollama">Ollama on your own computer, no tools</option></select></label>
+        <h4>Claude</h4>
+        <label class="field"><span>Model</span><select data-setting="anthropic_model"></select></label>
+        <form class="field" data-secret="anthropic_api_key">
+          <label for="anthropic_api_key">Anthropic API key</label>
+          <div class="row"><input id="anthropic_api_key" type="password" autocomplete="new-password" spellcheck="false" required placeholder="Paste a new one"><button class="button">Save</button><button type="button" class="button quiet remove">Remove</button></div>
+          <p class="hint"></p>
+        </form>
+        <h4>OpenAI</h4>
+        <label class="field"><span>Model</span><input data-setting="openai_model" required maxlength="100"></label>
+        <form class="field" data-secret="openai_api_key">
+          <label for="openai_api_key">OpenAI API key</label>
+          <div class="row"><input id="openai_api_key" type="password" autocomplete="new-password" spellcheck="false" required placeholder="Paste a new one"><button class="button">Save</button><button type="button" class="button quiet remove">Remove</button></div>
+          <p class="hint"></p>
+        </form>
+        <h4>Ollama</h4>
+        <label class="field"><span>Address</span><input type="url" data-setting="ollama_base_url" required></label>
+        <label class="field"><span>Model</span><input data-setting="ollama_model" required maxlength="100"></label>
+      </section>
+      <section class="panel" data-section="weather">
+        <h3>Weather</h3>
+        <label class="field"><span>City</span><input data-setting="weather_city" maxlength="100" placeholder="Leave empty to turn weather off"></label>
+        <label class="field"><span>Temperature</span><select data-setting="weather_unit"><option value="auto">Automatic for the country</option><option value="fahrenheit">Fahrenheit</option><option value="celsius">Celsius</option></select></label>
+        <p class="hint">The city is sent to open-meteo.com.</p>
+      </section>
+      <section class="panel" data-section="connections">
+        <h3>Daily Activity Tracker</h3>
+        <p>Ask for your tasks, habits and notes, add new ones, or mark them as done. The assistant can't delete or change them.</p>
+        <p><strong id="tracker-status"></strong></p>
+        <label class="field"><span>Address</span><input type="url" data-setting="tracker_url" maxlength="300" placeholder="http://localhost:8080"></label>
+        <p class="hint">Leave empty to disconnect. The tracker has to be running. What the assistant reads from it goes to your AI model.</p>
+        <h4>Google Calendar and Gmail</h4>
+        <p>Used for today's events and your briefing. The assistant can read, but not change or send anything.</p>
+        <p><strong id="google-status"></strong></p>
+        <p id="google-error" class="error" role="alert"></p>
+        <div id="google-connect">
+          <ol class="steps">
+            <li>In <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, create a project and enable the Gmail API and the Google Calendar API.</li>
+            <li>Under Google Auth Platform, choose External and set the publishing status to In production.</li>
+            <li>Under Clients, create a Desktop app and download its JSON file.</li>
+            <li>Choose that file here, then sign in and tick both permission boxes.</li>
+          </ol>
+          <label class="button file">Choose the file and connect<input id="google-file" type="file" accept="application/json,.json" class="visually-hidden"></label>
+        </div>
+        <p id="google-elsewhere" class="hint">To connect, open this page on the computer it runs on, at a localhost address.</p>
+        <button type="button" id="google-disconnect" class="button quiet">Disconnect</button>
+      </section>
+      <section class="panel" data-section="access">
+        <h3>Access and data</h3>
+        <form class="field" data-secret="dhruv_access_token">
+          <label for="dhruv_access_token">Access token</label>
+          <div class="row"><input id="dhruv_access_token" type="password" autocomplete="new-password" spellcheck="false" required placeholder="Paste a new one"><button class="button">Save</button><button type="button" class="button quiet remove">Remove</button></div>
+          <p class="hint"></p>
+        </form>
+        <p class="hint">A password of at least 16 characters, needed to open this page from another device.</p>
+        <label class="switch"><input type="checkbox" role="switch" data-setting="allow_devices"><span>Let other devices on the network connect</span></label>
+        <p class="hint">Takes effect the next time the server starts. With Docker, use DHRUV_BIND instead.</p>
+        <h4>Where your settings are kept</h4>
+        <p><code id="settings-file"></code></p>
+        <p class="hint">One file on this computer, next to your chats. It includes your API keys, so don't share it.</p>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="help" class="settings" data-page="help" aria-labelledby="help-title">
+  <header class="heading">
+    <h2 id="help-title">Help</h2>
+    <button class="icon close-page" aria-label="Close help"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div class="settings-layout">
+    <nav aria-label="Pages">
+      <a href="#" class="home"><svg><use href="#i-back"/></svg>Home</a>
+      <a href="#settings/voice"><svg><use href="#i-settings"/></svg>Settings</a>
+      <a href="#help" aria-current="page"><svg><use href="#i-help"/></svg>Help</a>
+      <a href="#stats"><svg><use href="#i-stats"/></svg>Stats</a>
+    </nav>
+    <div class="settings-panels">
+      <section class="panel">
+        <h3>What works now</h3>
+        <dl class="features">
+          <div><dt>Talk and listen</dt><dd>Turn on &ldquo;Listen for&rdquo;, then say &ldquo;Hey <span data-name>Dhruv</span>&rdquo; and your question, or press the microphone. Say the name again to interrupt. If it asks you something, just answer, or say &ldquo;stop&rdquo; to end the conversation.</dd></div>
+          <div><dt>Hindi and English</dt><dd>Dhruv answers in Hindi, Jarvis in English. Choose in Settings, along with the voice and its speed.</dd></div>
+          <div><dt>Questions and web search</dt><dd>&ldquo;Who won the match yesterday?&rdquo; or &ldquo;What is 18 percent of 2,450?&rdquo;</dd></div>
+          <div><dt>Reminders</dt><dd>&ldquo;Remind me to call Ann tomorrow at 5.&rdquo; They are shown and said aloud while this page is open, and so are tasks and notes that fall due in the activity tracker.</dd></div>
+          <div><dt>Instant commands</dt><dd>&ldquo;What time is it?&rdquo;, &ldquo;Set a timer for 5 minutes&rdquo; or &ldquo;Speak louder&rdquo;, without the AI. Turn them on in Settings, under Assistant and voice.</dd></div>
+          <div><dt>Profiles</dt><dd>Own language, voice, face, briefing, chats, reminders and tracker entries for each person. Add yours in Settings, under Profiles.</dd></div>
+          <div><dt>Voice ID</dt><dd>Answers only the voices it knows. Teach it yours in Settings, under Voice ID.</dd></div>
+          <div><dt>Tasks, habits and notes</dt><dd>&ldquo;Add a task to pay the electricity bill on Friday&rdquo;, &ldquo;What's due today?&rdquo;, &ldquo;I went for my walk.&rdquo; Connect your Daily Activity Tracker in Settings first.</dd></div>
+          <div><dt>Morning briefing</dt><dd>&ldquo;Good morning&rdquo; or &ldquo;सुप्रभात&rdquo; sums up your calendar, unread email, tasks and habits, as far as they are connected in Settings.</dd></div>
+          <div><dt>Your documents</dt><dd>Put text files in data/documents, then ask about them.</dd></div>
+          <div><dt>Past chats</dt><dd>Saved on this computer, searchable, and used to answer later questions.</dd></div>
+          <div><dt>Weather and faces</dt><dd>Weather for your city, and four faces that react to what you say.</dd></div>
+        </dl>
+      </section>
+      <section class="panel">
+        <h3>Not supported yet</h3>
+        <p class="hint">Ideas for later, in no fixed order.</p>
+        <dl class="features todo">
+          <div><dt>Change your calendar or send email</dt><dd>It can only read them.</dd></div>
+          <div><dt>Deleting or changing tasks</dt><dd>On purpose, as speech can be misheard. Use the tracker's own page.</dd></div>
+          <div><dt>Repeating reminders</dt><dd>And changing or deleting a reminder by voice.</dd></div>
+          <div><dt>Hindi and English mixed in one sentence</dt><dd>It is understood, but often with mistakes. Loud rooms are hard too.</dd></div>
+          <div><dt>Reminders while the page is closed</dt><dd>There is no phone app or notification.</dd></div>
+          <div><dt>Smart home, music and apps</dt><dd>It can't control anything on this computer or in your home.</dd></div>
+        </dl>
+      </section>
+      <section class="panel">
+        <h3>If &ldquo;Hey <span data-name>Dhruv</span>&rdquo; doesn't work</h3>
+        <ul class="tips">
+          <li>Under the face, it shows for a moment what it heard. If that is far from what you said, speak closer to the microphone or choose &ldquo;Most accurate&rdquo; speech recognition in Settings.</li>
+          <li>If it shows nothing, the browser may be using another microphone. Click the icon left of the address to choose one.</li>
+          <li>Pause briefly before the name if a television or other people are talking.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="stats" class="settings" data-page="stats" aria-labelledby="stats-title">
+  <header class="heading">
+    <h2 id="stats-title">Stats</h2>
+    <button class="icon close-page" aria-label="Close stats"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div class="settings-layout">
+    <nav aria-label="Pages">
+      <a href="#" class="home"><svg><use href="#i-back"/></svg>Home</a>
+      <a href="#settings/voice"><svg><use href="#i-settings"/></svg>Settings</a>
+      <a href="#help"><svg><use href="#i-help"/></svg>Help</a>
+      <a href="#stats" aria-current="page"><svg><use href="#i-stats"/></svg>Stats</a>
+    </nav>
+    <div class="settings-panels">
+      <section class="panel">
+        <h3>Overview</h3>
+        <dl id="totals" class="totals"></dl>
+        <p id="since" class="hint"></p>
+      </section>
+      <section class="panel">
+        <div class="heading">
+          <h3>Activity log</h3>
+          <div class="tools">
+            <label class="visually-hidden" for="activity-filter">Show</label>
+            <select id="activity-filter"><option value="all">Everything</option><option value="asked">Questions</option><option value="reminder">Reminders</option><option value="system">Settings and system</option><option value="problems">Problems</option></select>
+            <button id="clear-activity" class="button quiet">Clear</button>
+          </div>
+        </div>
+        <div id="activity"></div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<div id="toasts" class="toasts" role="alert"></div>
+</body>
+</html>

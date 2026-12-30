@@ -1,0 +1,75 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/cache@v4
+        with:
+          path: data/models
+          key: models-${{ runner.os }}-${{ hashFiles('dhruv/voice/*.py') }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv run --locked pytest -q tests/test_repository.py
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:ci-only@localhost:5432/postgres
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: |
+          printf 'DHRUV_ACCESS_TOKEN=ci-only-token-1234567890\n' > .env
+          docker compose up --build --detach --wait --wait-timeout 180
+      - name: It speaks, and refuses strangers
+        run: |
+          auth='authorization: Bearer ci-only-token-1234567890'
+          for i in $(seq 60); do
+            curl -sf -H "$auth" localhost:8766/api/status | tee status.json | grep -q '"voice":"ready"' && break
+            sleep 3
+          done
+          cat status.json
+          curl -sf -H "$auth" -H 'content-type: application/json' -d '{"text":"Hello from Linux"}' localhost:8766/api/voice/speak -o hello.wav
+          file hello.wav | grep WAVE
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8766/api/status)" = 401
+      - if: failure()
+        run: docker compose logs

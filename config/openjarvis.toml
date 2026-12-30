@@ -1,0 +1,48 @@
+# OpenJarvis settings used by dhruv/models/openjarvis_provider.py.
+# This file is loaded explicitly; ~/.openjarvis/config.toml is never read.
+
+# Network-facing usage analytics (PostHog). Pinned off here because the default
+# has differed between releases (PyPI 1.0.4 defaults to ON). The provider also
+# refuses to start if this is ever true.
+[analytics]
+enabled = false
+
+# Local-only bookkeeping, off because data/database/dhruv.db is already the
+# source of truth for conversations and tool calls.
+[telemetry]
+enabled = false
+
+[traces]
+enabled = false
+
+[agent]
+default_agent = "orchestrator"
+max_turns = 6
+context_from_memory = false   # our own repository supplies prior context
+
+[intelligence]
+max_tokens = 2048
+
+# Only level 0 (read-only) tools from config/permissions.yaml. Anything that
+# writes, sends or executes waits for the approval layer.
+[tools]
+enabled = "think,calculator,web_search,file_read"
+
+[tools.mcp]
+enabled = false
+
+[skills]
+enabled = false
+
+[agent_manager]
+enabled = false
+
+[security]
+enabled = true
+mode = "redact"
+secret_scanner = true
+pii_scanner = false           # names, emails and phone numbers are normal assistant content
+
+[security.capabilities]
+enabled = true
+default_deny = true           # grants read/fetch/memory only

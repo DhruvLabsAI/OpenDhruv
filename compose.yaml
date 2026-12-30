@@ -1,0 +1,21 @@
+services:
+  dhruv:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DHRUV_ACCESS_TOKEN: ${DHRUV_ACCESS_TOKEN:?Set DHRUV_ACCESS_TOKEN in .env}
+      DB_PATH: /app/data/database/dhruv.db
+      TZ: ${TZ:-UTC}
+    ports:
+      # Set DHRUV_BIND=0.0.0.0 in .env to reach it from other devices.
+      - "${DHRUV_BIND:-127.0.0.1}:8766:8766"
+    extra_hosts:
+      # Lets Dhruv reach programs on this computer, such as your task tracker.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - dhruv-data:/app/data
+      - ./data/documents:/app/data/documents:ro
+
+volumes:
+  dhruv-data:

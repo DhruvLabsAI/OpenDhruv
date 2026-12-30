@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Dhruv
+Comment=Full-screen Dhruv. Copy to ~/.config/autostart/ to open it at login.
+Exec=chromium --kiosk --no-first-run --autoplay-policy=no-user-gesture-required http://localhost:8766
