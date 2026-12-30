@@ -54,6 +54,7 @@ MODEL_FIELDS = {
     "model_provider", "anthropic_api_key", "anthropic_model", "openai_api_key", "openai_model",
     "ollama_base_url", "ollama_model",
     "tracker_url",  # its tools belong to the model
+    "plugins",  # so do theirs
 }  # fmt: skip
 SPEECH_MODEL_FIELDS = {"assistant", "tts_quality", "stt_model"}  # these need a model to be loaded
 
@@ -90,6 +91,7 @@ class Preferences(BaseModel):
     weather_unit: Literal["auto", "celsius", "fahrenheit"] = "auto"
     dhruv_access_token: str = Field("", max_length=300)
     allow_devices: bool = False
+    plugins: list[Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,40}$")]] = Field([], max_length=50)
 
     @field_validator("swag", mode="before")
     @classmethod

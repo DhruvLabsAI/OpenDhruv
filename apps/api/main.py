@@ -33,7 +33,7 @@ from apps.api.schemas import (
     StatusOut,
 )
 from apps.api.security import AccessMiddleware, set_session, token_matches
-from dhruv import instant
+from dhruv import instant, plugins
 from dhruv.activity import ActivityLog
 from dhruv.agent.orchestrator import Orchestrator
 from dhruv.agent.router import build_plain_provider, build_provider
@@ -62,6 +62,7 @@ from dhruv.weather import current_weather
 WEB = Path(__file__).resolve().parents[1] / "web"
 TRACKER_PAUSE = 30  # seconds between looks at the tracker
 TRACKER_SPAN = timedelta(hours=24)  # how far back and ahead to take what is due
+PLUGIN_PAUSE = 20  # seconds between looks for plugin jobs that are due
 log = logging.getLogger(__name__)
 
 
@@ -108,6 +109,21 @@ async def watch_tracker(state) -> None:
             log.exception("Could not look for due entries in the tracker")
 
 
+async def run_plugin_jobs(state) -> None:
+    """Background jobs of plugins. What a job returns is said aloud to everyone, like a reminder."""
+    while True:
+        await asyncio.sleep(PLUGIN_PAUSE)
+        for plugin, job in state.plugins.due_jobs():
+            try:
+                said = await asyncio.to_thread(job)
+            except Exception as e:  # noqa: BLE001 - a plugin's mistake must not reach Dhruv
+                log.warning("Plugin %s job failed: %s", plugin.name, e)
+                plugin.error = f"{type(e).__name__}: {e}"
+                continue
+            if said:
+                state.reminders.add(str(said)[:300], datetime.now())
+
+
 def create_app(settings: Settings | None = None, provider=None, load_voice: bool = True) -> FastAPI:
     """`provider` and `load_voice` let tests run without a model or audio."""
     settings = settings or get_settings()
@@ -121,13 +137,15 @@ def create_app(settings: Settings | None = None, provider=None, load_voice: bool
         state.repository, state.reminders = MemoryRepository(db), ReminderStore(db)
         state.activity = ActivityLog(db)
         state.profiles = Profiles(Path(settings.db_path).parent)
+        state.plugins = await asyncio.to_thread(plugins.Plugins, plugins.PLUGINS_DIR, settings.plugins)
         state.activity.add("started")
         state.provider, state.provider_error = provider, None
         if provider is None:
             try:
                 state.provider = await asyncio.to_thread(
                     build_provider, settings, 
-                    reminder_tools(state.reminders) + tracker_tools(settings.tracker_url, state.profiles.viewer),
+                    reminder_tools(state.reminders) + tracker_tools(settings.tracker_url, state.profiles.viewer)
+                    + state.plugins.tools(),
                 )
             except ModelProviderError as e:
                 state.provider_error = str(e)  # history and reminders still work
@@ -138,8 +156,10 @@ def create_app(settings: Settings | None = None, provider=None, load_voice: bool
         if load_voice:
             state.voice.start()
         watching = asyncio.create_task(watch_tracker(state))
+        jobs = asyncio.create_task(run_plugin_jobs(state))
         yield
         watching.cancel()
+        jobs.cancel()
 
     app = FastAPI(title="Dhruv", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(AccessMiddleware, settings=settings)
@@ -190,6 +210,19 @@ def create_app(settings: Settings | None = None, provider=None, load_voice: bool
                 return ChatResponse(
                     conversation_id=body.conversation_id, reply=done.reply, mood=done.mood, provider="instant", model="",
                     tools_used=["timer"] if done.timers_changed else [], volume=done.volume,
+                )  # fmt: skip
+        if state.plugins.loaded():
+            started = time.monotonic()
+            hindi = assistant.language == "hi"
+            reply = await asyncio.to_thread(state.plugins.answer, body.text, person.id if person else None, hindi)
+            if reply:
+                seconds = round(time.monotonic() - started, 1)
+                state.activity.add(
+                    "question", assistant=assistant.name, spoken=body.spoken, seconds=seconds, detail="plugin"
+                )
+                return ChatResponse(
+                    conversation_id=body.conversation_id, reply=reply, mood="neutral", provider="plugin", model="",
+                    tools_used=[],
                 )  # fmt: skip
         if state.provider is None:
             raise HTTPException(503, state.provider_error or "No model provider is configured")

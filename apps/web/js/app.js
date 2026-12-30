@@ -110,8 +110,8 @@ const REACTIONS = [
 const reactTo = (text) => REACTIONS.find(([, words]) => words.test(text))?.[0] ?? "neutral";
 
 const ASSISTANTS = {
-  dhruv: { name: "Dhruv", sample: "नमस्ते, मैं ध्रुव हूँ। मेरी आवाज़ ऐसी है।", reminder: "आपका reminder:", timer: "समय पूरा हुआ:", other: (name) => `${name}, आपका एक reminder है।` },
-  jarvis: { name: "Jarvis", sample: "Hello, I'm Jarvis. This is how I sound.", reminder: "Here's your reminder:", timer: "Time's up:", other: (name) => `${name}, you have a reminder.` },
+  dhruv: { name: "Dhruv", language: "Hindi", sample: "नमस्ते, मैं ध्रुव हूँ। मेरी आवाज़ ऐसी है।", reminder: "आपका reminder:", timer: "समय पूरा हुआ:", other: (name) => `${name}, आपका एक reminder है।` },
+  jarvis: { name: "Jarvis", language: "English", sample: "Hello, I'm Jarvis. This is how I sound.", reminder: "Here's your reminder:", timer: "Time's up:", other: (name) => `${name}, you have a reminder.` },
 };
 
 // Called with all settings at the start and after each change.
@@ -144,9 +144,22 @@ function dress() {
     button.ariaPressed = String(button.dataset.face === chosen);
   }
   me = ASSISTANTS[own("assistant")];
+  showOverrides();
   document.title = me.name;
   for (const node of document.querySelectorAll("[data-name]")) node.textContent = me.name;
   tick();
+}
+
+// Profiles with their own assistant don't follow the one chosen in Settings. Say so, as that is easy to forget.
+function showOverrides() {
+  const others = everyone.filter((p) => p.assistant && p.assistant !== values.assistant);
+  const note = $("assistant-overrides");
+  note.hidden = !others.length;
+  if (!others.length) return;
+  const list = others.map((p) => `${p.name} (${ASSISTANTS[p.assistant].name})`).join(", ");
+  note.textContent = `Not for everyone: ${list} ${others.length === 1 ? "has" : "have"} their own assistant in Profiles, `
+    + `which wins over this. "Hey ${ASSISTANTS[values.assistant].name}" still wakes it, but replies come from theirs. `
+    + "To follow this setting, choose \u201cNot chosen yet, as in Settings\u201d in their profile.";
 }
 
 // ---- people ------------------------------------------------------------
@@ -163,6 +176,7 @@ function peopleChanged(all) {
   person = now; // with its latest settings
   $("who-is-it").value = person?.id ?? "";
   if (values) dress();
+  loadStatus(); // a new language starts loading its voice at once; say so
   rest();
 }
 
@@ -185,6 +199,10 @@ async function openLatest() {
   const [last] = await request(scoped("/conversations?limit=1")).catch(() => []);
   if (last && chat === target && !chat.messages.length && !busy) await openChat(last.id);
 }
+
+// How long an unrecognised sentence still counts as the person recognised just before.
+const STAY_WITH = 30_000;
+let recognisedAt = 0;
 
 // Whoever spoke stays for a while, then the page goes back to the person chosen on this device.
 const LEAVE_AFTER = 3 * 60_000;
@@ -213,7 +231,8 @@ async function playSample() {
 
 function rest() {
   if (busy || voice.talking || voice.speaking) return;
-  if (voiceStatus === "loading") show("idle", "Getting my voice ready. You can type meanwhile");
+  // Another language needs its own speech models, which take a few seconds to load.
+  if (voiceStatus === "loading") show("idle", `Loading ${me.name}'s ${me.language} voice, a few seconds. You can type meanwhile`);
   else show("idle", $("wake").checked ? `Say \u201cHey ${me.name}\u201d` : "Ready when you are");
 }
 
@@ -554,6 +573,7 @@ async function loadStatus() {
     $("voice-status").textContent = { loading: "Loading", ready: "Ready", unavailable: "Unavailable" }[status.voice];
     $("voice-status").title = status.voice_error ?? "";
     if (status.voice !== voiceStatus) {
+      if (status.voice === "ready" && voiceStatus === "loading" && wasOnline) toast(`${me.name} is ready to listen and speak in ${me.language}.`);
       voiceStatus = status.voice;
       if (voiceStatus === "unavailable") toast(`Voice is unavailable. ${status.voice_error}`);
       if (voiceStatus === "ready" && setting.get("wake") === "true") enableWake(true);
@@ -619,8 +639,12 @@ voice.addEventListener("transcript", async ({ detail: { text, person: id } }) =>
   if (asksToStop(text)) return endConversation();
   if (busy) return rest();
   if (id && !everyone.some((p) => p.id === id)) await profiles.load(); // added since, perhaps on another device
-  // With Voice ID, the voice decides whose question it is. An unknown one only gets what is shared.
-  const speaker = id === null ? person : everyone.find((p) => p.id === id) ?? null;
+  // With Voice ID, the voice decides whose question it is. An unknown one only gets what is shared,
+  // except right after a known voice: short sentences are often not recognised, and the conversation
+  // shouldn't jump to Shared and back. A different known voice still switches at once.
+  let speaker = id === null ? person : everyone.find((p) => p.id === id) ?? null;
+  if (id === "" && person && Date.now() - recognisedAt < STAY_WITH) speaker = person;
+  else if (id) recognisedAt = Date.now();
   if (speaker?.id !== person?.id) become(speaker, false);
   ask(text, true);
 });

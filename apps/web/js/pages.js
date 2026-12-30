@@ -64,7 +64,7 @@ const TOOLS = {
 const SETTINGS = {
   assistant: "assistant", dhruv_voice: "Dhruv's voice", jarvis_voice: "Jarvis's voice", tts_speed: "speaking speed",
   instant_commands: "instant commands", voice_id: "Voice ID", voice_guests: "guest mode", tts_quality: "voice quality", stt_model: "speech recognition", swag: "seasonal look", face: "face",
-  model_provider: "engine", tracker_url: "activity tracker", dhruv_access_token: "access token", allow_devices: "other devices",
+  model_provider: "engine", tracker_url: "activity tracker", dhruv_access_token: "access token", allow_devices: "other devices", plugins: "plugins",
 };
 const list = (names, labels) =>
   (names ?? "").split(",").map((name) => labels[name] ?? name.replaceAll("_", " ")).filter(Boolean).join(", ");

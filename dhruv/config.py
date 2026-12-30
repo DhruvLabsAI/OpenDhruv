@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     voice_guests: bool = False  # answer everyone for now, although voice_id is on
     face: str = "smiley"
     swag: str = "auto"  # what the smiley wears; "auto" follows the date
+    plugins: list[str] = []  # plugins switched on, by folder name; see plugins.py
     models_dir: str = str(REPO_ROOT / "data" / "models")
 
     @field_validator("db_path", "models_dir")

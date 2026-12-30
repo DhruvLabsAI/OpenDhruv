@@ -1,0 +1,6 @@
+name = "coin-and-dice"
+version = "0.1.0"
+description = "Flip a coin or roll dice, in English and Hindi. Works offline."
+network = []        # contacts nothing
+writes = false      # changes nothing
+per_person = false  # doesn't need to know who is asking

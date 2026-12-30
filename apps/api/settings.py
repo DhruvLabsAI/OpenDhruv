@@ -13,6 +13,7 @@ from dhruv.agent.router import build_provider
 from dhruv.assistants import ASSISTANTS
 from dhruv.google_account import GoogleSignInError
 from dhruv.models.provider import ModelProviderError
+from dhruv.plugins import Plugins
 from dhruv.preferences import GEMINI, MODEL_FIELDS, SECRETS, SPEECH_MODEL_FIELDS, VOICES, Preferences
 from dhruv.reminders import reminder_tools
 from dhruv.tracker import Tracker, TrackerError, tracker_tools
@@ -38,6 +39,7 @@ def _view(request: Request) -> dict:
             "can_connect": opened_at_localhost(request.scope),
         },
         "file": str(preferences.file_for(settings)),
+        "plugins": state.plugins.describe(settings.plugins),
     }
 
 
@@ -71,11 +73,18 @@ async def change_settings(body: Preferences, request: Request, response: Respons
             if changes.get("anthropic_api_key"):
                 await _check_anthropic_key(changes["anthropic_api_key"])
             try:
+                plugins = state.plugins
+                if "plugins" in changes:
+                    plugins = await asyncio.to_thread(Plugins, plugins.folder, wanted.plugins)
                 tools = reminder_tools(state.reminders) + tracker_tools(wanted.tracker_url, state.profiles.viewer)
-                provider = await asyncio.to_thread(build_provider, wanted, tools)
+                provider = await asyncio.to_thread(build_provider, wanted, tools + plugins.tools())
             except ModelProviderError as e:
-                raise HTTPException(422, str(e)) from e
-            state.provider, state.provider_error = provider, None
+                if changes.keys() - {"plugins"}:
+                    raise HTTPException(422, str(e)) from e
+                provider = state.provider  # no model yet: plugin commands still work without one
+            if provider is not state.provider:
+                state.provider, state.provider_error = provider, None
+            state.plugins = plugins
         await asyncio.to_thread(preferences.save, settings, changes)
         state.activity.add("settings", detail=",".join(changes))  # names only, never values
         if SPEECH_MODEL_FIELDS & changes.keys() or state.voice.needs_other_ears():

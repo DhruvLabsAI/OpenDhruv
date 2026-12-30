@@ -59,6 +59,38 @@ function render() {
   $("google-connect").hidden = connected || !canConnect;
   $("google-elsewhere").hidden = connected || canConnect;
   $("settings-file").textContent = view.file;
+  renderPlugins();
+}
+
+// Each plugin with what it may do, and a switch.
+function renderPlugins() {
+  const list = $("plugins");
+  if (!view.plugins.length) {
+    list.replaceChildren(Object.assign(document.createElement("li"), { textContent: "No plugins found." }));
+    return;
+  }
+  list.replaceChildren(...view.plugins.map((p) => {
+    const item = document.createElement("li");
+    const about = document.createElement("div");
+    const may = [
+      p.network?.length ? `contacts ${p.network.join(", ")}` : "contacts nothing",
+      p.writes ? "can add or change data" : "changes nothing",
+      p.per_person ? "knows who is asking" : null,
+    ].filter(Boolean).join(" · ");
+    const done = p.loaded ? ` · ${p.commands} commands, ${p.tools.length} tools, ${p.jobs} jobs` : "";
+    about.append(Object.assign(document.createElement("strong"), { textContent: p.name }));
+    for (const text of [p.description, `${may}${done}`]) about.append(Object.assign(document.createElement("small"), { textContent: text ?? "" }));
+    if (p.error) about.append(Object.assign(document.createElement("small"), { className: "error", textContent: p.error }));
+    const label = document.createElement("label");
+    label.className = "switch";
+    const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: p.on });
+    box.setAttribute("role", "switch");
+    box.setAttribute("aria-label", `Use ${p.name}`);
+    box.dataset.plugin = p.name;
+    label.append(box);
+    item.append(about, label);
+    return item;
+  }));
 }
 
 async function change(changes) {
@@ -110,6 +142,11 @@ export async function startSettings(callbacks) {
   render();
   options.onChange(view.values, {});
 
+  $("plugins").addEventListener("change", ({ target }) => {
+    if (!target.dataset.plugin) return;
+    const on = view.plugins.filter((p) => (p.name === target.dataset.plugin ? target.checked : p.on)).map((p) => p.name);
+    change({ plugins: on });
+  });
   document.addEventListener("change", ({ target }) => {
     if (target.dataset.setting && target.reportValidity()) save(target, { [target.dataset.setting]: read(target) });
   });

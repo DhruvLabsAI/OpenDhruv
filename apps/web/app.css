@@ -282,6 +282,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .field > span, .field > label { color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .hint { font-size: 14px; color: var(--muted); }
+.notice { font-size: 14px; color: var(--text); padding: 10px 12px; border-left: 3px solid var(--warn); border-radius: 6px; background: var(--raised); }
+.notice[hidden] { display: none; }
 .steps { display: grid; gap: 8px; margin-bottom: 18px; padding-left: 20px; }
 .button.quiet { border-color: var(--line); color: var(--muted); }
 .button.quiet:hover:not(:disabled) { background: var(--raised); color: var(--danger); }
